@@ -18,9 +18,10 @@ function Home() {
     const dispatch = useDispatch()
    
 
-    const handleLogin = async (token) => {
+    const handleLogin = async (name ,email ,avatar) => {
         try {
-            const { data } = await api.post("/api/auth/login", { token })
+            const { data } = await api.post("/api/auth/login", { name ,email ,avatar })
+         
             dispatch(setUserdata(data))
           
         } catch (error) {
@@ -31,9 +32,24 @@ function Home() {
 
     const googleLogin = async () => {
         const data = await signInWithPopup(auth, googleProvider)
-        const token = await data.user.getIdToken()
-        console.log(token)
-        await handleLogin(token)
+        // console.log(data)
+        console.log("Firebase User:", data.user);
+console.log("Email:", data.user.email);
+console.log("Display Name:", data.user.displayName);
+        // const token = await data.user.getIdToken()
+        // console.log(token)
+
+        const {
+  displayName: name,
+  email,
+  photoURL: avatar
+} = data.user;
+
+    
+
+        //    console.log(name,email,avatar)
+
+        await handleLogin(name,email,avatar)
         console.log(data)
     }
     return (
