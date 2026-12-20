@@ -20,7 +20,9 @@ function Home() {
 
     const handleLogin = async (name ,email ,avatar) => {
         try {
-            const { data } = await api.post("/api/auth/login", { name ,email ,avatar })
+            const { data } = await api.post("/api/auth/login", { name ,email ,avatar }, {
+        withCredentials: true
+    })
          
             dispatch(setUserdata(data))
           
