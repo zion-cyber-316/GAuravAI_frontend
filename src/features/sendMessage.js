@@ -3,7 +3,7 @@ import api from '../../utils/axios'
 
 async function sendMessage(payload) {
  try {
-    const {data}=await api.post("/api/agent/chat",payload)
+    const {data}=await api.post("/api/agent/chat",payload,{ withCredentials: true})
     return data
  } catch (error) {
     console.log(error)

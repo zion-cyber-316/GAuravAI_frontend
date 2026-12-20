@@ -2,7 +2,7 @@ import api from "../../utils/axios"
 
 export const updateConversation=async (payload) => {
     try {
-        const {data}=await api.post("/api/chat/update-conversation",payload)
+        const {data}=await api.post("/api/chat/update-conversation",payload,{ withCredentials: true})
         return data
     } catch (error) {
        console.log(error)

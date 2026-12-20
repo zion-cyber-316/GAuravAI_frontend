@@ -2,7 +2,7 @@ import api from "../../utils/axios"
 
 export const verifyPayment=async (payload) => {
     try {
-        const {data}=await api.post("/api/billing/verify",payload)
+        const {data}=await api.post("/api/billing/verify",payload,{ withCredentials: true})
         console.log(data)
         return data
     } catch (error) {
